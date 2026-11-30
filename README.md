@@ -16,7 +16,7 @@ ROS 2 기반 협동로봇 힘제어·AMR 자율주행·Isaac Sim 시뮬레이션
 
 ### 🛠 Stack & Background
 
-`ROS 2` · `Nav2` · `MoveIt 2` · `Isaac Sim` · `Python` · `PyTorch` · `OpenCV` · `Docker` · `Linux`
+<img src="https://img.shields.io/badge/ROS%202-22314E?style=flat-square&logo=ros&logoColor=white" alt="ROS 2"/> <img src="https://img.shields.io/badge/Nav2-22314E?style=flat-square&logo=ros&logoColor=white" alt="Nav2"/> <img src="https://img.shields.io/badge/MoveIt%202-22314E?style=flat-square&logo=ros&logoColor=white" alt="MoveIt 2"/> <img src="https://img.shields.io/badge/Isaac%20Sim-76B900?style=flat-square&logo=nvidia&logoColor=white" alt="Isaac Sim"/> <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python"/> <img src="https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white" alt="PyTorch"/> <img src="https://img.shields.io/badge/OpenCV-5C3EE8?style=flat-square&logo=opencv&logoColor=white" alt="OpenCV"/> <img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker"/> <img src="https://img.shields.io/badge/Linux-FCC624?style=flat-square&logo=linux&logoColor=black" alt="Linux"/>
 
 - **현재**: 두산로보틱스 ROKEY 부트캠프 교육센터 (SparkX) TA 인턴 (2026.11~) · **이전**: 두산로보틱스 ROKEY AI 부트캠프 수료 · AI 헬스케어 스타트업 CS/Field Engineer · 기계공학 학사
 
