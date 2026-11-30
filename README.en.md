@@ -1,11 +1,9 @@
 ## 👋 min · ROS 2 Robotics SW Engineer
 
 I build ROS 2 software for cobot force control, AMR autonomous navigation, and Isaac Sim simulations.
+After studying Mechanical Engineering and working as a Field Engineer at an AI healthcare startup (on-site solution deployment & server troubleshooting), I now work as a **ROS 2 Robotics TA Intern at Doosan Robotics ROKEY Bootcamp Training Center (SparkX)**.
+
 🇰🇷 [한국어](README.md) · 📫 [Email](mailto:alekdi8gm30@gmail.com)
-
-## 🙋 About
-
-As a field engineer at an AI healthcare startup, I installed our solution in hospitals and kept its servers running. In the field, from product demos to everyday use, I traced and fixed the causes of problems in the AI analysis. It also showed me what I wanted to do next: not support finished products, but design the part where hardware and software meet. So I moved into robotics, where my mechanical engineering background meets software and AI.
 
 ## 🚀 Projects
 
