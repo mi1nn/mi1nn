@@ -1,4 +1,4 @@
-## 👋 min · ROS 2 로봇 SW 엔지니어
+## 👋 백승민 · ROS 2 로봇 SW 엔지니어
 
 ROS 2 기반 협동로봇 힘제어·AMR 자율주행·Isaac Sim 시뮬레이션을 개발합니다.
 기계공학 전공 후 AI 헬스케어 스타트업 필드 엔지니어(현장 솔루션 배포·서버 장애 해결)를 거쳐, 현재 **두산로보틱스 ROKEY 부트캠프 교육센터 (SparkX) ROS 2 TA 인턴**으로 일하고 있습니다.
@@ -9,12 +9,12 @@ ROS 2 기반 협동로봇 힘제어·AMR 자율주행·Isaac Sim 시뮬레이션
 
 프로젝트를 누르면 30초 요약, 데모 GIF, 핵심 트러블슈팅 과정을 볼 수 있습니다.
 
-| 프로젝트 | 결론 및 핵심 수치 | 내 담당 | 링크 |
+| 프로젝트   | 결론 및 핵심 수치 | 내 담당 | 링크 |
 |---|---|---|---|
-| **[위성 수명연장 도킹](projects/satellite-mission-extension-system.ko.md)** | Isaac Sim 5.0 · 정지 도킹 **20/20**, 3,000 kg 진동 대응 예측 제어기 설계(toy 정렬 **41→27초**) | 환경 세팅, 도킹 제어 | [코드](https://github.com/mi1nn/satellite-mission-extension-system) |
-| **[Overwatch AMR](projects/overwatch-amr.ko.md)** | TurtleBot 4 · 1.0 m 추종 **중앙값 0.93 m (79%)**, YOLO 6종 비교 **YOLO26n(3.17 ms)** 선정 | AMR 비전, 호모그래피, 추적 | [코드](https://github.com/mi1nn/overwatch-amr) |
-| **[Assembly-Cobot](projects/assembly-cobot.ko.md)** | 두산 M0609 · 무비전 F/T 힘제어(0.3 mm 25점 재탐색) + ROS 2 Action·DB 3단계 계층 설계 | PM, 시스템 아키텍처 | [코드](https://github.com/mi1nn/assembly-cobot) |
-| **[재난 구조키트 구성](projects/disaster-kit-assembly.ko.md)** | 두산 M0609 · 실기 **22회 E2E 평가**(음성 JSON **22/22**, 1h 13m 가동) + OctoMap·ACM 병합 | 인터페이스, 음성·비전, 통합 | [코드](https://github.com/mi1nn/voice-controlled-kit-assembly) |
+| **[위성 수명연장 도킹](projects/satellite-mission-extension-system.ko.md)**   | Isaac Sim 5.0 · 정지 도킹 **20/20**, 3,000 kg 진동 대응 예측 제어기 설계(toy 정렬 **41→27초**) | 환경 세팅, 도킹 제어 | [코드](https://github.com/mi1nn/satellite-mission-extension-system) |
+| **[Overwatch AMR](projects/overwatch-amr.ko.md)**   | TurtleBot 4 · 1.0 m 추종 **중앙값 0.93 m (79%)**, YOLO 6종 비교 **YOLO26n(3.17 ms)** 선정 | AMR 비전, 호모그래피, 추적 | [코드](https://github.com/mi1nn/overwatch-amr) |
+| **[Assembly-Cobot](projects/assembly-cobot.ko.md)**   | 두산 M0609 · 무비전 F/T 힘제어(0.3 mm 25점 재탐색) + ROS 2 Action·DB 3단계 계층 설계 | PM, 시스템 아키텍처 | [코드](https://github.com/mi1nn/assembly-cobot) |
+| **[재난 구조키트 구성](projects/disaster-kit-assembly.ko.md)**   | 두산 M0609 · 실기 **22회 E2E 평가**(음성 JSON **22/22**, 1h 13m 가동) + OctoMap·ACM 병합 | 인터페이스, 음성·비전, 통합 | [코드](https://github.com/mi1nn/voice-controlled-kit-assembly) |
 
 ## 🛠 Tech Stacks
 
