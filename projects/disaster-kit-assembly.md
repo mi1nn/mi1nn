@@ -8,46 +8,34 @@
   <img src="https://github.com/mi1nn/voice-controlled-kit-assembly/raw/main/image/cup.gif" width="49%" alt="Cup noodle grasp">
 </p>
 
-## Overview
+## 1. 30-Second Summary
 
-A Doosan M0609 cobot that packs disaster relief kits from voice commands. A spoken order ("kit 1") goes through wake-word detection, Whisper STT, and GPT-4o into a validated task. The robot then finds each item with an RGB-D camera, plans a collision-free path with MoveIt 2, and places it in the kit.
+| Item | Details |
+|---|---|
+| **Results** | **22 real-robot E2E runs** (longest run **1 h 13 min**): my `kit_voice` produced **22/22 (100%)** valid JSON commands, **20/22 (90.9%)** keyword hits, **84/116 (72.4%)** item actions, and **0/22** full E2E pass. Data pinpointed 2D grasping and inspection as the bottleneck, driving v0.2.0 upgrades to MoveIt 2, static OctoMap, and 6-DoF grasping *(2nd evaluation not run)*. |
+| **My Role** | Shared ROS 2 interfaces (`kit_interfaces`), `kit_voice`, `kit_vision` & initial pose estimation, MoveIt 2 OctoMap environment, and system integration. |
+| **Process** | Fixed interface contracts + mock nodes for parallel work → resolved hardware contention (RealSense USB starvation, OctoMap ACM bug) → hand-labeled 22 real-robot videos to pinpoint bottlenecks and re-architect v0.2.0. |
 
-## My role
+## 2. Key Problems Solved & Process
 
-**System and ROS 2 interface design, voice package (`kit_voice`), vision package (`kit_vision`) with initial position estimation, OctoMap obstacle environment, and system integration**
+1. **Pinpointing system bottlenecks from real-robot runs (v0.1.0 → v0.2.0)**
+   - **Process**: Because the gripper's built-in grasp flag was unreliable, I manually labeled all 22 runs from video alongside MongoDB logs. Voice parsing had 0 errors, while **cup noodles (53.3%) and masks (16.7%)** exposed limits of 2D mask+depth grasping alongside fixed-path failures → upgraded v0.2.0 to **MoveIt 2 pose goals + 6-DoF grasping (FoundationPose + GraspGenX, up to 5 candidates, 3 re-observations)**.
+2. **MoveIt 2 OctoMap plan failures & silent loss of self-collision rules**
+   - **Process**: Live OctoMap kept flagging the arm, gripper, and tray noise as obstacles. After 16 rounds of voxel, filter, and masking tuning, narrowed it to a **3-second static map over the inspection area**. Allowing gripper/wrist contact with OctoMap initially overwrote the entire Allowed Collision Matrix (ACM) and silently dropped self-collision rules — fixed by **merging into the current ACM**.
+3. **Real-hardware sensor & inference stability (`kit_voice` / `kit_vision`)**
+   - **Process**: PyTorch grabbed 10–16 CPU threads and starved the RealSense USB driver — fixed by capping PyTorch thread count. Computed item depth from the **median of valid depths inside the segmentation polygon** to reject noise, and loaded `kit_voice`'s item list directly from `kit_vision`'s class file to prevent label drift.
 
-## What I did
+<details>
+<summary><strong>Full Details: Package Architecture, 22-Run & Per-Item Grasp Tables, YOLO Metrics, 4 Demo Videos</strong></summary>
 
-### 1. System and ROS 2 interface design
-- **Interface contracts first.** Defined the topics, services, and messages between voice, vision, controller, motion, and database in a shared `kit_interfaces` package, so each package depends on the contract rather than on another package's code.
-- **Work in parallel.** With the contracts fixed early, a mock detection publisher let the team wire up the coordinate pipeline before the model and the robot were ready.
+### Package Implementation Details
+- **Shared contracts (`kit_interfaces`)**: Locked topics, services, and messages early and added a mock detection publisher so the team could integrate coordinates before the model and robot were ready.
+- **`kit_voice`**: openWakeWord ("hello rokey", 80 ms frames, releases mic before STT, auto-reopens USB mic) → 16 kHz 5 s Whisper STT → GPT-4o (LangChain) JSON parsing & strict schema validation → `/get_command` service (distinct errors for credit exhaustion vs rate limits).
+- **`kit_vision`**: RealSense latest-frame queue with color–depth timestamp filtering, ~3 Hz threaded YOLO-seg inference (Docker GPU container), hand–eye base-frame transform, and timestamp staleness guard.
+- **OctoMap filtering**: RealSense point cloud → drop invalid & < 0.28 m points → base frame → 1 cm voxels → keep voxels with ≥ 4 of 27 neighbors occupied.
 
-### 2. `kit_voice` — voice command to a validated task
-- **Wake word.** Listens for "hello rokey" with openWakeWord, reading the mic in 80 ms frames. Before speech-to-text starts, the node releases the mic so STT can open the same device, and it reopens the mic automatically if a USB mic drops or connects late.
-- **Speech to text.** Records 5 s at 16 kHz and sends it to the Whisper API. A 16 kHz input device is picked automatically, with an override for other setups.
-- **Command parsing with validation.** GPT-4o (via LangChain) turns the sentence into JSON — kit name, items, quantities — using a prompt built from the item list and kit recipes (e.g. "kit 1" → cup noodle, shampoo refill, yanggaeng). The result is checked before it reaches the robot: unsupported items, invalid quantities, or non-JSON replies are rejected. The item list is read from `kit_vision`'s class file, so voice and vision always agree on item names.
-- **Service interface.** Exposed as the `/get_command` service. OpenAI credit exhaustion and rate limits are reported as separate errors, because one needs a top-up and the other only a retry.
-
-### 3. `kit_vision` — object detection to 3D positions
-- **Camera input.** Subscribes to RealSense color, aligned depth, and camera info, keeping only the latest frame, and drops color/depth pairs whose timestamps are too far apart.
-- **Inference loop.** Runs the YOLO segmentation model in its own thread at about 3 Hz. PyTorch was grabbing 10–16 CPU threads and starving the RealSense USB driver, so I capped its thread count.
-- **3D position.** For each item, the depth is the **median of valid depth values inside its segmentation polygon** — more robust than one center pixel — and is converted to camera coordinates with the camera intrinsics. Results are published with class, score, position, and mask, plus a debug image.
-- **Initial position estimation.** Converted camera-frame positions to the robot's base frame with the hand–eye calibration, and added a timestamp check so the robot never acts on a stale detection.
-- **Container.** Packaged GPU inference in Docker.
-
-### 4. OctoMap obstacle environment for MoveIt 2
-- **Point cloud filtering.** RealSense point cloud → drop invalid points → drop points closer than 0.28 m → transform to the robot base → 1 cm voxels → keep a voxel only if at least 4 of its 27 neighbors are occupied. This removes isolated depth noise while keeping thin box walls and corners.
-- **Static map.** The robot scans for 3 s from an observation pose, then the map is frozen and reused across tasks, so planning does not slow down or change mid-task. The map is cleared on startup.
-- **Iterated to a narrower scope.** Live OctoMap kept marking the arm, the gripper, and tray-surface noise as obstacles, so plans failed often. I tuned voxel size, RealSense filters, and target masking through 16 versions, and finally limited the map to the inspection area as a static map.
-- **Allowed collisions.** The gripper and wrist links are allowed to touch the OctoMap; otherwise points on the gripper itself block every plan. This is merged into the *current* allowed-collision matrix, because sending a partial matrix replaces the whole one and silently drops the robot's own self-collision rules.
-
-### 5. System integration
-- Connected the end-to-end flow — voice → vision → position estimation → controller → motion → inspection → database — and ran the full system on the real robot with the team.
-
-## Results
-
-### First end-to-end evaluation (Sep 8, 2026 · v0.1.0)
-22 runs on the real robot, with 8–9 items placed randomly in the pick area and a box placed on the kit tray as an obstacle. Results were analyzed from the MongoDB execution logs; because the gripper's own success flag was unreliable, grasp results were labeled by hand from video.
+### First End-to-End Evaluation (Sep 8, 2026 · v0.1.0)
+22 runs on the real robot with 8–9 random items in the pick area and an obstacle box on the kit tray.
 
 | Metric | Result |
 |---|---:|
@@ -59,13 +47,10 @@ A Doosan M0609 cobot that packs disaster relief kits from voice commands. A spok
 | **End-to-end success** (assembled *and* final inspection PASS) | **0/22 (0%)** |
 | Longest continuous run | 1 h 13 min |
 
-- **Voice side (my `kit_voice`)**: every recognized command became valid JSON. The two misses were speech-recognition errors on the kit name ("응급기트", "시사 킬투"), not parsing errors.
-- **Where it failed**: the bottleneck was grasping and the final inspection, not perception of commands. Grasp success varied widely by item — ham 86.7%, shampoo refill and spoon 85.7%, but cup noodle 53.3% and mask 16.7% — showing that a 2D mask-and-depth grasp does not fit every shape.
+- The 2 voice misses were speech-recognition errors on kit names ("응급기트", "시사 킬투"), not JSON parsing errors.
+- **Limitation**: The planned second evaluation (20 tasks) was not run, so no improvement over v0.1.0 is claimed.
 
-<details>
-<summary><strong>Grasp success by item</strong></summary>
-
-| Item | Success | Item | Success |
+| Grasp success by item | Success | Item | Success |
 |---|---:|---|---:|
 | Ham | 13/15 (86.7%) | Yanggaeng | 14/20 (70.0%) |
 | Shampoo refill | 6/7 (85.7%) | Travel tissue | 6/9 (66.7%) |
@@ -73,17 +58,7 @@ A Doosan M0609 cobot that packs disaster relief kits from voice commands. A spok
 | Scrubber | 13/16 (81.3%) | Mask | 1/6 (16.7%) |
 | Formula milk | 11/14 (78.6%) | | |
 
-</details>
-
-### What changed after the evaluation (v0.2.0)
-- **Motion:** fixed Cartesian paths and joint goals failed repeatedly, so picking and observation moved to **MoveIt 2 pose goals** with collision checking.
-- **OctoMap:** applied to the inspection area as the static map described above. Applying it to the pick and observe areas was dropped because point-cloud noise kept creating false obstacles.
-- **Grasping:** cup noodles got a 6-DoF grasp pipeline (FoundationPose + GraspGenX) with up to 5 candidates and 3 re-observations.
-
-> **Limitation:** the planned second evaluation (20 tasks) was not run, so no improvement over the first evaluation is claimed.
-
-### Detection model
-Trained by a teammate; my `kit_vision` node runs it in the pipeline.
+### Detection Model (Trained by teammate · Run by my `kit_vision` node)
 
 | Fine-tuned YOLO26s-seg (validation, 319 objects) | Box | Mask |
 |---|---:|---:|
@@ -94,9 +69,8 @@ Trained by a teammate; my `kit_vision` node runs it in the pipeline.
 
 > These are detection scores, not grasp success rates.
 
-### Demo videos
-[Demo 1](https://youtu.be/gEU7pFmAMOg) · [Demo 2](https://youtu.be/UJp21P18yG4) · [Demo 3](https://youtu.be/BEMkkk1yyE4) · [Demo 4](https://youtu.be/7j6hGa2-f7E)
+### Demo Videos & Tech
+- **Demo videos**: [Demo 1](https://youtu.be/gEU7pFmAMOg) · [Demo 2](https://youtu.be/UJp21P18yG4) · [Demo 3](https://youtu.be/BEMkkk1yyE4) · [Demo 4](https://youtu.be/7j6hGa2-f7E)
+- **Tech**: ROS 2 Jazzy · Doosan M0609 · RealSense · YOLO26-seg · PyTorch · OpenCV · OctoMap · MoveIt 2 · Whisper · Docker
 
-## Tech
-
-ROS 2 Jazzy · Doosan M0609 · RealSense · YOLO26-seg · PyTorch · OpenCV · OctoMap · MoveIt 2 · Whisper · Docker
+</details>
