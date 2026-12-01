@@ -23,6 +23,13 @@ Click a project for a 30-second summary, demo GIFs, and key engineering trade-of
 ## 📚 Background
 
 - **Doosan Robotics ROKEY Bootcamp Training Center (SparkX)** — TA Intern (Nov 2026 –)
+  <details>
+  <summary>Real-robot tool & system code contributions (2 PRs Merged)</summary>
+
+  - **[r2g-jog PR #1](https://github.com/PHYSICAL-AI-VICTOR/r2g-jog/pull/1)**: Added 6-DOF keyboard teleop using `speedl` (5 s hold limit), `servol` accumulated jogging, and safety guards (`base`-frame lock, 50 mm / 15° lead limit) to the Doosan M0609 jog GUI
+  - **[robot_cafe_system PR #3](https://github.com/ahnisinc/robot_cafe_system/pull/3)**: Implemented web kiosk–robot integration (order queue, pause/resume, emergency stop)
+
+  </details>
 - **Doosan Robotics ROKEY AI Bootcamp** — Completed the ROS 2 cobot and AMR development track
 - **AI healthcare startup** — CS / Field Engineer: on-site deployment, server operations and maintenance, technical support
 - **K-Move Future Mobility Quality Management Program (620 hours)** — ISO 9001/14001/45001, IATF 16949, business English

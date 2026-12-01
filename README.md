@@ -23,6 +23,13 @@ ROS 2 기반 협동로봇 힘제어·AMR 자율주행·Isaac Sim 시뮬레이션
 ## 📚 Background
 
 - **두산로보틱스 ROKEY 부트캠프 교육센터 (SparkX)** — TA 인턴 (2026.11 ~)
+  <details>
+  <summary>실물 로봇 도구·시스템 코드 기여 (PR 2건 Merged)</summary>
+
+  - **[r2g-jog PR #1](https://github.com/PHYSICAL-AI-VICTOR/r2g-jog/pull/1)**: 두산 M0609 조그 GUI에 `speedl` 함수를 사용한 6-DOF 키보드 teleop 기능 추가 (5초 제한) · `servol` 누적 추종 및 안전 가드(`base` 좌표 고정, 50 mm/15° 앞섬 제한) 구현
+  - **[robot_cafe_system PR #3](https://github.com/ahnisinc/robot_cafe_system/pull/3)**: 웹 키오스크–로봇 연동(주문 큐, 정지·재개, 강제 정지) 구현
+
+  </details>
 - **두산로보틱스 ROKEY AI 부트캠프** — ROS 2 협동로봇·AMR 개발 과정 수료
 - **AI 헬스케어 스타트업** — CS/Field Engineer: 솔루션 현장 배포, 서버 운영 및 유지보수, 기술지원
 - **K-Move 미래 모빌리티 품질경영 과정 (620시간)** — ISO 9001/14001/45001, IATF 16949, 비즈니스 영어 회화
