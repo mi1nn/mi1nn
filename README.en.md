@@ -24,14 +24,20 @@ Click a project for a 30-second summary, demo GIFs, and key engineering trade-of
 
 - **Doosan Robotics ROKEY Bootcamp Training Center (SparkX)** — TA Intern (Nov 2026 –)
   <details>
-  <summary>Real-robot tool & system code contributions (2 PRs Merged)</summary>
+  <summary>Key work (2 PRs merged)</summary>
 
-  - **[r2g-jog PR #1](https://github.com/PHYSICAL-AI-VICTOR/r2g-jog/pull/1)**: Added 6-DOF keyboard teleop using `speedl` (5 s hold limit), `servol` accumulated jogging, and safety guards (`base`-frame lock, 50 mm / 15° lead limit) to the Doosan M0609 jog GUI
-  - **[robot_cafe_system PR #3](https://github.com/ahnisinc/robot_cafe_system/pull/3)**: Implemented web kiosk–robot integration (order queue, pause/resume, emergency stop)
+  - Implemented keyboard teleoperation for the Doosan M0609 cobot's teach-pendant package ([r2g-jog](https://github.com/PHYSICAL-AI-VICTOR/r2g-jog/pull/1)) using asynchronous DRL velocity control (`speedl`)
+  - Extended the next-cohort reference package ([robot_cafe_system](https://github.com/ahnisinc/robot_cafe_system/pull/3))
+    - Web–robot integration over Flask–rosbridge (WebSocket), with immediate stop and pause during motion by splitting ROS 2 nodes into callback groups on a MultiThreadedExecutor
+    - Integrated YOLO vision and STT voice recognition
+  - Troubleshot ROS 2 multi-host communication and dev environments
+    - Diagnosed and fixed laptops that could not talk to each other by checking network reachability (ping), DDS (`RMW_IMPLEMENTATION`), and `ROS_DOMAIN_ID` step by step
+  - Technical support and issue tracking for 8 student team projects in the robotics AI bootcamp
+  - Technical evaluation of students' final projects (completeness, correctness, safety, and sustained operation)
 
   </details>
 - **Doosan Robotics ROKEY AI Bootcamp** — Completed the ROS 2 cobot and AMR development track
-- **AI healthcare startup** — CS / Field Engineer: on-site deployment, server operations and maintenance, technical support
+- **AI healthcare startup** — CS / Field Engineer: on-site deployment, server operations and maintenance, technical support (Oct 2025 – Mar 2026)
 - **K-Move Future Mobility Quality Management Program (620 hours)** — ISO 9001/14001/45001, IATF 16949, business English
 - **B.S. in Mechanical Engineering** — Dynamics, thermodynamics, fluid mechanics, solid mechanics, engineering mathematics, kinematics, numerical analysis, mechanical vibration
 - **Working Holiday, New Zealand** — Customer service in English

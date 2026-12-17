@@ -24,10 +24,16 @@ ROS 2 기반 협동로봇 힘제어·AMR 자율주행·Isaac Sim 시뮬레이션
 
 - **두산로보틱스 ROKEY 부트캠프 교육센터 (SparkX)** — TA 인턴 (2026.11 ~)
   <details>
-  <summary>실물 로봇 도구·시스템 코드 기여 (PR 2건 Merged)</summary>
+  <summary>주요 업무 (PR 2건 Merged)</summary>
 
-  - **[r2g-jog PR #1](https://github.com/PHYSICAL-AI-VICTOR/r2g-jog/pull/1)**: 두산 M0609 조그 GUI에 `speedl` 함수를 사용한 6-DOF 키보드 teleop 기능 추가 (5초 제한) · `servol` 누적 추종 및 안전 가드(`base` 좌표 고정, 50 mm/15° 앞섬 제한) 구현
-  - **[robot_cafe_system PR #3](https://github.com/ahnisinc/robot_cafe_system/pull/3)**: 웹 키오스크–로봇 연동(주문 큐, 정지·재개, 강제 정지) 구현
+  - 두산로보틱스 M0609 협동로봇 티칭펜던트 패키지([r2g-jog](https://github.com/PHYSICAL-AI-VICTOR/r2g-jog/pull/1)) 내 DRL(`speedl`) 비동기 속도 제어 기반 키보드 원격 제어(Teleop) 기능 구현
+  - 차기 교육용 레퍼런스 패키지([robot_cafe_system](https://github.com/ahnisinc/robot_cafe_system/pull/3)) 기능 고도화
+    - Flask–rosbridge(WebSocket) 기반 웹-로봇 연동 및 ROS 2 노드(Callback Group·MultiThreadedExecutor) 분리를 통한 동작 중 즉시 정지·일시정지 처리 구현
+    - YOLO 비전 인식 및 STT 음성 인식 기능 통합
+  - ROS 2 멀티 호스트 통신·개발 환경 트러블슈팅
+    - 노트북 간 통신 불가 이슈에 대해 네트워크 연결(ping), DDS(`RMW_IMPLEMENTATION`), `ROS_DOMAIN_ID`를 단계별 점검해 원인 규명 및 해결
+  - 로보틱스 AI 부트캠프 교육생 8개 팀 프로젝트 기술 지원 및 이슈 트래킹
+  - 교육생 최종 프로젝트 기술 평가 수행 (기능 구현 완전성·정확성·안전성·지속성 기준)
 
   </details>
 - **두산로보틱스 ROKEY AI 부트캠프** — ROS 2 협동로봇·AMR 개발 과정 수료

@@ -12,15 +12,16 @@
 
 | Item | Details |
 |---|---|
-| **Results** | **22 real-robot E2E runs** (longest run **1 h 13 min**): my `kit_voice` produced **22/22 (100%)** valid JSON commands, **20/22 (90.9%)** keyword hits, **84/116 (72.4%)** item actions, and **0/22** full E2E pass. Data pinpointed 2D grasping and inspection as the bottleneck, driving v0.2.0 upgrades to MoveIt 2, static OctoMap, and 6-DoF grasping *(2nd evaluation not run)*. |
-| **My Role** | Shared ROS 2 interfaces (`kit_interfaces`), `kit_voice`, `kit_vision` & initial pose estimation, MoveIt 2 OctoMap environment, and system integration. |
-| **Process** | Fixed interface contracts + mock nodes for parallel work → resolved hardware contention (RealSense USB starvation, OctoMap ACM bug) → hand-labeled 22 real-robot videos to pinpoint bottlenecks and re-architect v0.2.0. |
+| **Results** | **22 real-robot E2E runs** (longest run **1 h 13 min**): my `kit_voice` produced **22/22 (100%)** valid JSON commands, **20/22 (90.9%)** keyword hits, **84/116 (72.4%)** item actions, and **0/22** full E2E pass. With the team, the data pinpointed 2D grasping and inspection as the bottleneck; in v0.2.0 I **improved the OctoMap collision environment** *(MoveIt 2 motion and 6-DoF grasping were teammates' work; 2nd evaluation not run)*. |
+| **My Role** | Shared ROS 2 interfaces (`kit_interfaces`), `kit_voice`, `kit_vision` & initial pose estimation, OctoMap improvement (collision environment), and system integration. |
+| **Process** | Fixed interface contracts + mock nodes for parallel work → resolved real-hardware issues (RealSense USB starvation, lost self-collision rules) → analyzed the 22 runs with the team and improved my part, the OctoMap. |
 
 ## 2. Key Problems Solved & Process
 
-1. **Pinpointing system bottlenecks from real-robot runs (v0.1.0 → v0.2.0)**
-   - **Process**: Because the gripper's built-in grasp flag was unreliable, I manually labeled all 22 runs from video alongside MongoDB logs. Voice parsing had 0 errors, while **cup noodles (53.3%) and masks (16.7%)** exposed limits of 2D mask+depth grasping alongside fixed-path failures → upgraded v0.2.0 to **MoveIt 2 pose goals + 6-DoF grasping (FoundationPose + GraspGenX, up to 5 candidates, 3 re-observations)**.
-2. **MoveIt 2 OctoMap plan failures & silent loss of self-collision rules**
+1. **Finding the bottleneck in real-robot runs and setting my part's direction (v0.1.0 → v0.2.0)**
+   - **Process**: Because the gripper's built-in grasp flag was unreliable, the team labeled all 22 runs from video alongside MongoDB logs. My `kit_voice` had 0 parsing errors; the bottleneck was **2D grasping of cup noodles (53.3%) and masks (16.7%)** and fixed-path failures.
+   - **Split of work**: in v0.2.0, motion (MoveIt 2 pose goals) and 6-DoF grasping were handled by teammates; I took on **improving the OctoMap collision environment** so planned paths avoid obstacles (item 2 below).
+2. **OctoMap improvement: false obstacles failing plans, and silently lost self-collision rules**
    - **Process**: Live OctoMap kept flagging the arm, gripper, and tray noise as obstacles. After 16 rounds of voxel, filter, and masking tuning, narrowed it to a **3-second static map over the inspection area**. Allowing gripper/wrist contact with OctoMap initially overwrote the entire Allowed Collision Matrix (ACM) and silently dropped self-collision rules — fixed by **merging into the current ACM**.
 3. **Real-hardware sensor & inference stability (`kit_voice` / `kit_vision`)**
    - **Process**: PyTorch grabbed 10–16 CPU threads and starved the RealSense USB driver — fixed by capping PyTorch thread count. Computed item depth from the **median of valid depths inside the segmentation polygon** to reject noise, and loaded `kit_voice`'s item list directly from `kit_vision`'s class file to prevent label drift.
