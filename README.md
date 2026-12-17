@@ -26,7 +26,7 @@ ROS 2 기반 협동로봇 힘제어·AMR 자율주행·Isaac Sim 시뮬레이션
   <details>
   <summary>주요 업무 (PR 2건 Merged)</summary>
 
-  - 두산로보틱스 M0609 협동로봇 티칭펜던트 패키지([r2g-jog](https://github.com/PHYSICAL-AI-VICTOR/r2g-jog/pull/1)) 내 DRL(`speedl`) 비동기 속도 제어 기반 키보드 원격 제어(Teleop) 기능 구현
+  - 두산로보틱스 M0609 협동로봇 티칭펜던트 패키지([r2g-jog](https://github.com/PHYSICAL-AI-VICTOR/r2g-jog/pull/1)) 내 DRL(Doosan Robot Language, `speedl`) 비동기 속도 제어 기반 키보드 원격 제어(Teleop) 기능 구현
   - 차기 교육용 레퍼런스 패키지([robot_cafe_system](https://github.com/ahnisinc/robot_cafe_system/pull/3)) 기능 고도화
     - Flask–rosbridge(WebSocket) 기반 웹-로봇 연동 및 ROS 2 노드(Callback Group·MultiThreadedExecutor) 분리를 통한 동작 중 즉시 정지·일시정지 처리 구현
     - YOLO 비전 인식 및 STT 음성 인식 기능 통합

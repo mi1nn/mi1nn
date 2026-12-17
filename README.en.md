@@ -26,7 +26,7 @@ Click a project for a 30-second summary, demo GIFs, and key engineering trade-of
   <details>
   <summary>Key work (2 PRs merged)</summary>
 
-  - Implemented keyboard teleoperation for the Doosan M0609 cobot's teach-pendant package ([r2g-jog](https://github.com/PHYSICAL-AI-VICTOR/r2g-jog/pull/1)) using asynchronous DRL velocity control (`speedl`)
+  - Implemented keyboard teleoperation for the Doosan M0609 cobot's teach-pendant package ([r2g-jog](https://github.com/PHYSICAL-AI-VICTOR/r2g-jog/pull/1)) using asynchronous DRL (Doosan Robot Language) velocity control (`speedl`)
   - Extended the next-cohort reference package ([robot_cafe_system](https://github.com/ahnisinc/robot_cafe_system/pull/3))
     - Web–robot integration over Flask–rosbridge (WebSocket), with immediate stop and pause during motion by splitting ROS 2 nodes into callback groups on a MultiThreadedExecutor
     - Integrated YOLO vision and STT voice recognition

@@ -30,7 +30,7 @@
 <summary><strong>상세 보기: 시스템 개요, 적용 논문·수식, 시험 결과, 한계, 기술 스택</strong></summary>
 
 ### 시스템 개요 및 구축 내역
-- **임무 흐름**: Isaac Sim 5.0, Isaac Lab, Space Robotics Bench 포크를 세팅하고 위성·MEP 자산·크기·카메라 배치를 구성했습니다. 서비스 위성의 Canadarm3가 AprilTag로 표류하는 MEP를 포획해 이동 위성 추력기 노즐에 도킹하며, Astrobee가 RGB-D 포인트 클라우드로 도킹 통로 장애물 감지 시 중단합니다.
+- **임무 흐름**: Isaac Sim 5.0, Space Robotics Bench 포크(시뮬레이터 런타임 의존성 Isaac Lab 2.2.1 포함)를 세팅하고 위성·MEP 자산·크기·카메라 배치를 구성했습니다. 서비스 위성의 Canadarm3가 AprilTag로 표류하는 MEP를 포획해 이동 위성 추력기 노즐에 도킹하며, Astrobee가 RGB-D 포인트 클라우드로 도킹 통로 장애물 감지 시 중단합니다.
 - **도킹 시퀀스**: MRV 접근 → MEP 포획 → 이동 위성과 속도 정합 → probe 정렬·삽입 → 그리퍼 해제와 팔 후퇴 → MRV 분리.
 
 ### 적용한 논문 및 제어 식
@@ -63,6 +63,6 @@ $$v_{cmd}=v_D+\operatorname{clip}(K_p e_p)-K_d(v_{tip}-v_D)$$
 - 이동 위성 도킹의 횡오차가 결합 한계 40 mm에 가깝게 남았습니다.
 
 ### 기술
-Isaac Sim 5.0 · Isaac Lab · Space Robotics Bench · USD / PhysX · ROS 2 Jazzy · AprilTag · DLS IK · RGB-D 포인트 클라우드 · FastAPI · Firestore
+Isaac Sim 5.0 · Isaac Lab 2.2.1 (SRB 런타임 의존성, RL 학습 미사용) · Space Robotics Bench · USD / PhysX · ROS 2 Jazzy · AprilTag · DLS IK · RGB-D 포인트 클라우드 · FastAPI · Firestore
 
 </details>

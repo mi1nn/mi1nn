@@ -35,6 +35,6 @@
 - **Arc 경로**: 2차함수 경로로 낮은 자재 위치에서 높은 설치 위치까지 접촉 없이 이동합니다.
 
 ### 기술
-ROS 2 Jazzy · Doosan M0609 · DRL · F/T 힘제어 · Flask · SQLAlchemy · PostgreSQL
+ROS 2 Jazzy · Doosan M0609 · DRL (Doosan Robot Language) · F/T 힘제어 · Flask · SQLAlchemy · PostgreSQL
 
 </details>

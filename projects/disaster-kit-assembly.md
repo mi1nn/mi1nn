@@ -13,8 +13,8 @@
 | Item | Details |
 |---|---|
 | **Results** | **22 real-robot E2E runs** (longest run **1 h 13 min**): my `kit_voice` produced **22/22 (100%)** valid JSON commands, **20/22 (90.9%)** keyword hits, **84/116 (72.4%)** item actions, and **0/22** full E2E pass. With the team, the data pinpointed 2D grasping and inspection as the bottleneck; in v0.2.0 I **improved the OctoMap collision environment** *(MoveIt 2 motion and 6-DoF grasping were teammates' work; 2nd evaluation not run)*. |
-| **My Role** | Shared ROS 2 interfaces (`kit_interfaces`), `kit_voice`, `kit_vision` & initial pose estimation, OctoMap improvement (collision environment), and system integration. |
-| **Process** | Fixed interface contracts + mock nodes for parallel work → resolved real-hardware issues (RealSense USB starvation, lost self-collision rules) → analyzed the 22 runs with the team and improved my part, the OctoMap. |
+| **My Role** | Shared ROS 2 interfaces (`kit_interfaces`), `kit_voice` (STT·LLM implementation), `kit_vision` & initial pose estimation, OctoMap improvement (collision environment), and system integration. |
+| **Process** | Built a modular VLA pipeline (STT·LLM + YOLO + MoveIt 2; *not an end-to-end learned VLA policy*) with locked interface contracts + mock nodes for parallel work → resolved real-hardware issues (RealSense USB starvation, lost self-collision rules) → analyzed the 22 runs with the team and improved my part, the OctoMap. |
 
 ## 2. Key Problems Solved & Process
 

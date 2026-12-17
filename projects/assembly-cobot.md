@@ -35,6 +35,6 @@
 - **Arc paths**: Quadratic trajectories transport parts from low pickup points to high install points without contact.
 
 ### Tech
-ROS 2 Jazzy · Doosan M0609 · DRL · F/T force control · Flask · SQLAlchemy · PostgreSQL
+ROS 2 Jazzy · Doosan M0609 · DRL (Doosan Robot Language) · F/T force control · Flask · SQLAlchemy · PostgreSQL
 
 </details>

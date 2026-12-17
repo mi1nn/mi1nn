@@ -30,7 +30,7 @@
 <summary><strong>Full Details: Mission Overview, Papers & Equations, Test Results, Limitations, Tech</strong></summary>
 
 ### Mission Overview & Environment
-- **Setup**: Configured Isaac Sim 5.0, Isaac Lab, and a Space Robotics Bench fork (assets, scale, cameras). Canadarm3 tracks a drifting MEP via AprilTags, captures it, and docks it into a moving satellite's thruster nozzle while Astrobee monitors the corridor with RGB-D point clouds.
+- **Setup**: Configured Isaac Sim 5.0 and a Space Robotics Bench fork (using Isaac Lab 2.2.1 as simulator runtime dependency; assets, scale, cameras). Canadarm3 tracks a drifting MEP via AprilTags, captures it, and docks it into a moving satellite's thruster nozzle while Astrobee monitors the corridor with RGB-D point clouds.
 - **Docking sequence**: MRV approach → MEP capture → speed matching → probe alignment and insertion → gripper release and arm retreat → MRV separation.
 
 ### Papers Applied & Control Equations
@@ -63,6 +63,6 @@ $$v_{cmd}=v_D+\operatorname{clip}(K_p e_p)-K_d(v_{tip}-v_D)$$
 - Lateral error on a moving satellite stayed close to the 40 mm coupling limit.
 
 ### Tech
-Isaac Sim 5.0 · Isaac Lab · Space Robotics Bench · USD / PhysX · ROS 2 Jazzy · AprilTag · DLS IK · RGB-D point cloud · FastAPI · Firestore
+Isaac Sim 5.0 · Isaac Lab 2.2.1 (SRB runtime dependency; no RL training) · Space Robotics Bench · USD / PhysX · ROS 2 Jazzy · AprilTag · DLS IK · RGB-D point cloud · FastAPI · Firestore
 
 </details>
