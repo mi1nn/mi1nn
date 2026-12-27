@@ -13,8 +13,8 @@ ROS 2 기반 협동로봇 힘제어·AMR 자율주행·Isaac Sim 시뮬레이션
 |---|---|---|---|
 | **[위성 수명연장 도킹](projects/satellite-mission-extension-system.ko.md)**   | Isaac Sim 5.0 · 정지 도킹 **20/20**, 3,000 kg 진동 대응 예측 제어기 설계(toy 정렬 **41→27초**) | 환경 세팅, 도킹 제어 | [코드](https://github.com/mi1nn/satellite-mission-extension-system) |
 | **[Overwatch AMR](projects/overwatch-amr.ko.md)**   | TurtleBot 4 · 1.0 m 추종 **중앙값 0.93 m (79%)**, YOLO 6종 비교 **YOLO26n(3.17 ms)** 선정 | AMR 비전, 호모그래피, 추적 | [코드](https://github.com/mi1nn/overwatch-amr) |
-| **[Assembly-Cobot](projects/assembly-cobot.ko.md)**   | 두산 M0609 · 무비전 F/T 힘제어(0.3 mm 25점 재탐색) + ROS 2 Action·DB 3단계 계층 설계 | PM, 시스템 아키텍처 | [코드](https://github.com/mi1nn/assembly-cobot) |
-| **[재난 구조키트 구성](projects/disaster-kit-assembly.ko.md)**   | 두산 M0609 · 실기 **22회 E2E 평가**(음성 JSON **22/22**, 1h 13m 가동) + OctoMap·ACM 병합 | 인터페이스, 음성·비전, 통합 | [코드](https://github.com/mi1nn/voice-controlled-kit-assembly) |
+| **[Work Order 기반 협동로봇 태양광 구조물 조립 자동화 시스템 ](projects/assembly-cobot.ko.md)**   | 두산 M0609 · 무비전 F/T 힘제어(0.3 mm 25점 재탐색) + ROS 2 Action·DB 3단계 계층 설계 | PM, 시스템 아키텍처 | [코드](https://github.com/mi1nn/assembly-cobot) |
+| **[음성·비전 기반 재난 구조키트 구성](projects/disaster-kit-assembly.ko.md)**   | 두산 M0609 · 실기 **22회 E2E 평가**(음성 JSON **22/22**, 1h 13m 가동) + OctoMap 병합 | 인터페이스, 음성·비전, 통합 | [코드](https://github.com/mi1nn/voice-controlled-kit-assembly) |
 
 ## 🛠 Tech Stacks
 
@@ -26,18 +26,17 @@ ROS 2 기반 협동로봇 힘제어·AMR 자율주행·Isaac Sim 시뮬레이션
   <details>
   <summary>주요 업무 (PR 2건 Merged)</summary>
 
-  - 두산로보틱스 M0609 협동로봇 티칭펜던트 패키지([r2g-jog](https://github.com/PHYSICAL-AI-VICTOR/r2g-jog/pull/1)) 내 DRL(Doosan Robot Language, `speedl`) 비동기 속도 제어 기반 키보드 원격 제어(Teleop) 기능 구현
-  - 차기 교육용 레퍼런스 패키지([robot_cafe_system](https://github.com/ahnisinc/robot_cafe_system/pull/3)) 기능 고도화
-    - Flask–rosbridge(WebSocket) 기반 웹-로봇 연동 및 ROS 2 노드(Callback Group·MultiThreadedExecutor) 분리를 통한 동작 중 즉시 정지·일시정지 처리 구현
-    - YOLO 비전 인식 및 STT 음성 인식 기능 통합
-  - ROS 2 멀티 호스트 통신·개발 환경 트러블슈팅
-    - 노트북 간 통신 불가 이슈에 대해 네트워크 연결(ping), DDS(`RMW_IMPLEMENTATION`), `ROS_DOMAIN_ID`를 단계별 점검해 원인 규명 및 해결
-  - 로보틱스 AI 부트캠프 교육생 8개 팀 프로젝트 기술 지원 및 이슈 트래킹
-  - 교육생 최종 프로젝트 기술 평가 수행 (기능 구현 완전성·정확성·안전성·지속성 기준)
+  - [협동로봇제어] 두산로보틱스 M0609 협동로봇 티칭펜던트 패키지([r2g-jog](https://github.com/PHYSICAL-AI-VICTOR/r2g-jog/pull/1)) 내 DRL(Doosan Robot Language, `speedl`) 비동기 속도 제어 기반 키보드 제어(Teleop) 기능 구현
+  - [웹-로봇 연동] 차기 교육용 레퍼런스 패키지([robot_cafe_system](https://github.com/ahnisinc/robot_cafe_system/pull/3)) 기능 고도화
+    - [안전 제어] ROS 2 노드(Callback Group·MultiThreadedExecutor) 분리를 통한 동작 중 즉시 정지·일시정지 처리 구현
+    - [음성·비전] YOLO 비전 인식 및 STT 음성 인식 기능 통합
+- [트러블슈팅] 네트워크(ping), DDS(RMW_IMPLEMENTATION), ROS_DOMAIN_ID 단계별 점검으로 ROS 2 멀티 호스트 통신 불가 원인 규명 및 해결
+- [네트워크] 협동로봇-RealSense D435i 다중 PC 통신 시 발생한 대용량 데이터 병목을 조별 전용 유선 스위치를 활용해 네트워크 분리 구성으로 해결
+- [기술 검증] 기능 완전성·정확성·안전성·지속성 기준을 바탕으로 교육생 최종 프로젝트 기술 평가 및 실기 동작 검증 수행
 
   </details>
-- **두산로보틱스 ROKEY AI 부트캠프** — ROS 2 협동로봇·AMR 개발 과정 수료
+- **두산로보틱스 ROKEY AI 부트캠프** — ROS 2 협동로봇·AMR 개발 과정 수료 (2026.04 ~ 2026.10)
 - **AI 헬스케어 스타트업** — CS/Field Engineer: 솔루션 현장 배포, 서버 운영 및 유지보수, 기술지원 (2025.10 ~ 2026.03)
-- **K-Move 미래 모빌리티 품질경영 과정 (620시간)** — ISO 9001/14001/45001, IATF 16949, 비즈니스 영어 회화
-- **기계공학 학사** — 4대 역학(동역학, 열역학, 유체역학, 고체역학), 공학수학, 기구학, 수치해석, 기계진동
-- **뉴질랜드 워킹홀리데이** — 영어 기반 고객 응대 경험
+- **K-Move 미래 모빌리티 품질경영 과정 (620시간)** — ISO 9001/14001/45001, IATF 16949, 비즈니스 영어 회화 (2025.05 ~ 2025.10)
+- **기계공학 학사** — 4대 역학(동역학, 열역학, 유체역학, 고체역학), 공학수학, 기구학, 수치해석, 기계진동 (2019.03 ~ 2026.02)
+- **뉴질랜드 워킹홀리데이** — 영어 기반 고객 응대 경험 (2023.08 ~ 2024.07)
