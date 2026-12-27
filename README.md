@@ -30,9 +30,9 @@ ROS 2 기반 협동로봇 힘제어·AMR 자율주행·Isaac Sim 시뮬레이션
   - [웹-로봇 연동] 차기 교육용 레퍼런스 패키지([robot_cafe_system](https://github.com/ahnisinc/robot_cafe_system/pull/3)) 기능 고도화
     - [안전 제어] ROS 2 노드(Callback Group·MultiThreadedExecutor) 분리를 통한 동작 중 즉시 정지·일시정지 처리 구현
     - [음성·비전] YOLO 비전 인식 및 STT 음성 인식 기능 통합
-- [트러블슈팅] 네트워크(ping), DDS(RMW_IMPLEMENTATION), ROS_DOMAIN_ID 단계별 점검으로 ROS 2 멀티 호스트 통신 불가 원인 규명 및 해결
-- [네트워크] 협동로봇-RealSense D435i 다중 PC 통신 시 발생한 대용량 데이터 병목을 조별 전용 유선 스위치를 활용해 네트워크 분리 구성으로 해결
-- [기술 검증] 기능 완전성·정확성·안전성·지속성 기준을 바탕으로 교육생 최종 프로젝트 기술 평가 및 실기 동작 검증 수행
+  - [트러블슈팅] 네트워크(ping), DDS(RMW_IMPLEMENTATION), ROS_DOMAIN_ID 단계별 점검으로 ROS 2 멀티 호스트 통신 불가 원인 규명 및 해결
+  - [네트워크] 협동로봇-RealSense D435i 다중 PC 통신 시 발생한 대용량 데이터 병목을 조별 전용 유선 스위치를 활용해 네트워크 분리 구성으로 해결
+  - [기술 검증] 기능 완전성·정확성·안전성·지속성 기준을 바탕으로 교육생 최종 프로젝트 기술 평가 및 실기 동작 검증 수행
 
   </details>
 - **두산로보틱스 ROKEY AI 부트캠프** — ROS 2 협동로봇·AMR 개발 과정 수료 (2026.04 ~ 2026.10)
