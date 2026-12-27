@@ -12,7 +12,7 @@
 
 | Item | Details |
 |---|---|
-| **Results** | Stationary satellite docking **20/20 passed** (axial −9.98 mm, radial 6.53 mm), drifting satellite (0.02 m/s) **3/5 succeeded**, full 6-DOF mission (capture → docking → separation) completed *(legacy controller)*. Designed `coupled_predictive` for a 3,000 kg oscillating payload, cutting offline toy-model alignment from **41 s → 27 s** *(same-condition Isaac Sim comparison not completed)*. |
+| **Results** | Stationary satellite docking **20/20 passed** (axial −9.98 mm, radial 6.53 mm), drifting satellite (0.02 m/s) **3/5 succeeded**, full 6-DOF mission (capture → docking → separation) completed *(legacy controller)*. Designed `coupled_predictive` for a 3,000 kg oscillating payload, and tuned its speed limit, cutting alignment time in an offline lightweight numerical simulation from **41 s → 27 s** *(same-condition Isaac Sim comparison not completed)*. |
 | **My Role** | Isaac Sim 5.0 simulation setup, end-to-end docking sequence (MRV approach → separation), and reference-based docking controller design & validation. |
 | **Process** | Identified why sequential control hit the 40 mm docking margin (20 s swing mode of the 3,000 kg MEP) → ruled out 4 unsuitable control methods → built an SO(3) coupled predictive tracker and tuned its velocity cap analytically. |
 
@@ -23,8 +23,8 @@
    - **Trade-offs (ruled out 4 alternatives)**: Sliding-mode control (switching excites the 20 s mode), heavy-payload impedance control (gain 1.0 diverged in 0.1 s), reaction null-space & multi-mode input shaping (fixed base, single dominant mode), and flatness trajectory planning (unsuited to closed-loop drifting targets).
    - **Solution**: Implemented `coupled_predictive` with 0.3 s constant-twist prediction, simultaneous SO(3) attitude + position tracking, soft gates, and rollback hysteresis; verified with offline unit tests (`legacy` kept selectable).
 2. **Alignment speed stalling (~7 mm/s, ~50 s remaining)**
-   - **Root-cause analysis**: When error is large, P saturates at its cap while D subtracts the resulting motion, settling at `limit ÷ (1 + K_d)` = 15 ÷ 1.6 ≈ 9.4 mm/s — matching both the toy model (8.0 mm/s) and simulator (~7 mm/s).
-   - **Solution**: Swept limits from 15–30 mm/s in an offline toy model and raised the cap to `0.03 m/s`, cutting alignment time from **41 s → 27 s** with the smallest overshoot.
+   - **Root-cause analysis**: When error is large, P saturates at its cap while D subtracts the resulting motion, settling at `limit ÷ (1 + K_d)` = 15 ÷ 1.6 ≈ 9.4 mm/s — matching both the lightweight simulation (8.0 mm/s) and simulator (~7 mm/s).
+   - **Solution**: Swept limits from 15–30 mm/s in an offline lightweight numerical simulation (arm-payload swing only) and raised the cap to `0.03 m/s`, cutting alignment time from **41 s → 27 s** with the smallest overshoot.
 
 <details>
 <summary><strong>Full Details: Mission Overview, Papers & Equations, Test Results, Limitations, Tech</strong></summary>
@@ -55,7 +55,7 @@ $$v_{cmd}=v_D+\operatorname{clip}(K_p e_p)-K_d(v_{tip}-v_D)$$
 | Docking to a drifting satellite (0.02 m/s) | 3/5 succeeded |
 | Full 6-DOF mission (capture → docking → separation) | Completed end to end |
 
-> Records above are from development runs with the earlier `legacy` controller. The 41 s → 27 s speedup is from the offline toy model; **a same-condition comparison of `legacy` vs `coupled_predictive` in Isaac Sim was not completed**, so no improvement in docking success or error is claimed.
+> Records above are from development runs with the earlier `legacy` controller. The 41 s → 27 s speedup is from the offline lightweight numerical simulation; **a same-condition comparison of `legacy` vs `coupled_predictive` in Isaac Sim was not completed**, so no improvement in docking success or error is claimed.
 
 ### Limitations
 - Capture and docking use a `FixedJoint` approximation, not real latches or suction.

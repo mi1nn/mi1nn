@@ -11,10 +11,10 @@ Click a project for a 30-second summary, demo GIFs, and key engineering trade-of
 
 | Project | Results & Key Numbers | My Role | Links |
 |---|---|---|---|
-| **[Satellite Mission Extension](projects/satellite-mission-extension-system.md)** | Isaac Sim 5.0 · Stationary docking **20/20**, predictive controller for 3,000 kg payload swing (toy alignment **41→27 s**) | Env setup, docking control | [Code](https://github.com/mi1nn/satellite-mission-extension-system) |
-| **[Overwatch AMR](projects/overwatch-amr.md)** | TurtleBot 4 · 1.0 m pursuit **median 0.93 m (79%)**, 6-model YOLO benchmark selecting **YOLO26n (3.17 ms)** | AMR vision, homography, chase | [Code](https://github.com/mi1nn/overwatch-amr) |
-| **[Assembly-Cobot](projects/assembly-cobot.md)** | Doosan M0609 · Vision-free F/T force control (0.3 mm 25-pt retry) + ROS 2 Action / PostgreSQL 3-tier architecture | PM, system architecture | [Code](https://github.com/mi1nn/assembly-cobot) |
-| **[Disaster Kit Assembly](projects/disaster-kit-assembly.md)** | Doosan M0609 · **22 real-robot E2E runs** (valid voice JSON **22/22**, 1h 13m uptime) + static OctoMap & ACM merge | Interfaces, voice/vision, integration | [Code](https://github.com/mi1nn/voice-controlled-kit-assembly) |
+| **[Satellite Mission Extension](projects/satellite-mission-extension-system.md)** | Isaac Sim 5.0 · Stationary docking **20/20**, predictive controller for 3,000 kg payload swing (speed-limit tuning cut alignment **41→27 s** in a lightweight numerical simulation, not Isaac Sim) | Env setup, docking control | [Code](https://github.com/mi1nn/satellite-mission-extension-system) |
+| **[Overwatch AMR](projects/overwatch-amr.md)** | TurtleBot 4 · 1.0 m target following distance: **median 0.93 m**, within 0.7–1.3 m **79%** of the time, 6-model YOLO benchmark selecting **YOLO26n (3.17 ms)** | AMR vision, homography, chase | [Code](https://github.com/mi1nn/overwatch-amr) |
+| **[Assembly-Cobot](projects/assembly-cobot.md)** | Doosan M0609 · Camera-free force/torque-controlled assembly (25-point, 0.3 mm retry on failed insertion) + ROS 2 Action / PostgreSQL 3-tier architecture | PM, system architecture | [Code](https://github.com/mi1nn/assembly-cobot) |
+| **[Disaster Kit Assembly](projects/disaster-kit-assembly.md)** | Doosan M0609 · **22 full-process runs on a real robot** (voice commands parsed **22/22**, longest continuous run 1 h 13 min), improved OctoMap collision environment | Interfaces, voice/vision, integration | [Code](https://github.com/mi1nn/voice-controlled-kit-assembly) |
 
 ## 🛠 Tech Stacks
 
