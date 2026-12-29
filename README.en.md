@@ -24,12 +24,13 @@ Click a project for a 30-second summary, demo GIFs, and key engineering trade-of
 
 - **Doosan Robotics ROKEY Bootcamp Training Center (SparkX)** — TA Intern (Nov 2026 –)
   <details>
-  <summary>Key work (2 PRs merged)</summary>
+  <summary>Key work (3 PRs merged)</summary>
 
   - Implemented keyboard teleoperation for the Doosan M0609 cobot's teach-pendant package ([r2g-jog](https://github.com/PHYSICAL-AI-VICTOR/r2g-jog/pull/1)) using asynchronous DRL (Doosan Robot Language) velocity control (`speedl`)
-  - Extended the next-cohort reference package ([robot_cafe_system](https://github.com/ahnisinc/robot_cafe_system/pull/3))
-    - Web–robot integration over Flask–rosbridge (WebSocket), with immediate stop and pause during motion by splitting ROS 2 nodes into callback groups on a MultiThreadedExecutor
-    - Integrated YOLO vision and STT voice recognition
+  - Extended the next-cohort reference package (robot_cafe_system)
+    - Web–robot integration over Flask–rosbridge (WebSocket), with immediate stop and pause during motion by splitting ROS 2 nodes into callback groups on a MultiThreadedExecutor ([PR #3](https://github.com/ahnisinc/robot_cafe_system/pull/3))
+    - Integrated YOLO11n-seg cup detection (team model), point-cloud cup pose and 3D grasp point estimation, a real-robot grasping pipeline, and Whisper voice ordering ([PR #5](https://github.com/ahnisinc/robot_cafe_system/pull/5))
+    - Added a C++ OctoMap node that excludes the target cup and checks the path for obstacles before moving ([PR #5](https://github.com/ahnisinc/robot_cafe_system/pull/5))
   - Troubleshot ROS 2 multi-host communication and dev environments
     - Diagnosed and fixed laptops that could not talk to each other by checking network reachability (ping), DDS (`RMW_IMPLEMENTATION`), and `ROS_DOMAIN_ID` step by step
   - Technical support and issue tracking for 8 student team projects in the robotics AI bootcamp

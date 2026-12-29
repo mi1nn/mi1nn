@@ -24,12 +24,13 @@ ROS 2 기반 협동로봇 힘제어·AMR 자율주행·Isaac Sim 시뮬레이션
 
 - **두산로보틱스 ROKEY 부트캠프 교육센터 (SparkX)** — TA 인턴 (2026.11 ~)
   <details>
-  <summary>주요 업무 (PR 2건 Merged)</summary>
+  <summary>주요 업무 (PR 3건 Merged)</summary>
 
   - [협동로봇제어] 두산로보틱스 M0609 협동로봇 티칭펜던트 패키지([r2g-jog](https://github.com/PHYSICAL-AI-VICTOR/r2g-jog/pull/1)) 내 DRL(Doosan Robot Language, `speedl`) 비동기 속도 제어 기반 키보드 제어(Teleop) 기능 구현
-  - [웹-로봇 연동] 차기 교육용 레퍼런스 패키지([robot_cafe_system](https://github.com/ahnisinc/robot_cafe_system/pull/3)) 기능 고도화
-    - [안전 제어] ROS 2 노드(Callback Group·MultiThreadedExecutor) 분리를 통한 동작 중 즉시 정지·일시정지 처리 구현
-    - [음성·비전] YOLO 비전 인식 및 STT 음성 인식 기능 통합
+  - [웹-로봇 연동] 차기 교육용 레퍼런스 패키지(robot_cafe_system) 기능 고도화
+    - [안전 제어] ROS 2 노드(Callback Group·MultiThreadedExecutor) 분리를 통한 동작 중 즉시 정지·일시정지 처리 구현 ([PR #3](https://github.com/ahnisinc/robot_cafe_system/pull/3))
+    - [음성·비전] YOLO11n-seg 컵 탐지(팀 모델)·PointCloud 기반 컵 자세와 3D 파지점 계산·실기 파지 파이프라인, Whisper 음성 주문 통합 ([PR #5](https://github.com/ahnisinc/robot_cafe_system/pull/5))
+    - [장애물 인식] OctoMap 노드(C++) 추가: 파지 대상 컵은 제외하고, 이동 전 경로상 장애물 검사 ([PR #5](https://github.com/ahnisinc/robot_cafe_system/pull/5))
   - [트러블슈팅] 네트워크(ping), DDS(RMW_IMPLEMENTATION), ROS_DOMAIN_ID 단계별 점검으로 ROS 2 멀티 호스트 통신 불가 원인 규명 및 해결
   - [네트워크] 협동로봇-RealSense D435i 다중 PC 통신 시 발생한 대용량 데이터 병목을 조별 전용 유선 스위치를 활용해 네트워크 분리 구성으로 해결
   - [기술 검증] 기능 완전성·정확성·안전성·지속성 기준을 바탕으로 교육생 최종 프로젝트 기술 평가 및 실기 동작 검증 수행
